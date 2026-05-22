@@ -339,7 +339,7 @@ def build_color_type(season, sub_class):
         ("estate", "soft"): "Soft Summer",
 
         ("autunno", "soft"): "Soft Autumn",
-        ("autunno", "warm"): "True Autumn",
+        ("autunno", "warm"): "Warm Autumn",
         ("autunno", "deep"): "Deep Autumn",
 
         ("inverno", "deep"): "Deep Winter",
@@ -353,7 +353,7 @@ def build_color_type(season, sub_class):
     fallback_map = {
         "primavera": "Warm Spring",
         "estate": "Cool Summer",
-        "autunno": "True Autumn",
+        "autunno": "Warm Autumn",
         "inverno": "Deep Winter"
     }
 
@@ -428,7 +428,7 @@ def correct_season_with_cv(
         corrected_subclass = "warm"
 
         correction_reason = (
-            "light/bright warm face corrected to true autumn before winter rule"
+            "light/bright warm face corrected to Warm Autumn before winter rule"
         )
 
         return corrected_season, corrected_subclass, correction_reason
@@ -440,7 +440,7 @@ def correct_season_with_cv(
             corrected_subclass = "warm"
 
             correction_reason = (
-                "winter corrected to true autumn because face is light/bright and warm"
+                "winter corrected to Warm Autumn because face is light/bright and warm"
             )
 
             return corrected_season, corrected_subclass, correction_reason
@@ -499,13 +499,13 @@ def correct_season_with_cv(
 
     if season == "autunno" and sub_class == "deep":
         # Jika wajah light/bright, jangan geser ke Winter.
-        # Lebih aman diarahkan ke True Autumn.
+        # Lebih aman diarahkan ke Warm Autumn.
         if skin_tone == "light" or brightness >= 145:
             corrected_season = "autunno"
             corrected_subclass = "warm"
 
             correction_reason = (
-                "autumn deep prediction adjusted to true autumn because skin tone is light/bright and warm"
+                "autumn deep prediction adjusted to Warm Autumn because skin tone is light/bright and warm"
             )
 
             return corrected_season, corrected_subclass, correction_reason
